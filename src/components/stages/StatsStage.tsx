@@ -18,7 +18,7 @@ function Counter({ target, suffix, run }: { target: number; suffix: string; run:
   }, [run, target]);
 
   return (
-    <span className="font-display text-6xl font-bold tracking-tight text-[#111110] sm:text-7xl lg:text-8xl">
+    <span className="block overflow-hidden whitespace-nowrap font-display text-5xl font-bold tracking-tight text-[#111110] sm:text-6xl lg:text-7xl xl:text-8xl">
       {val}
       <span className="text-orange-500">{suffix}</span>
     </span>
@@ -35,7 +35,7 @@ export default function StatsStage({ active }: { active: boolean }) {
         </h2>
       </div>
 
-      <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-6 xl:gap-10">
         {stats.map((s, i) => (
           <div
             key={s.label}
