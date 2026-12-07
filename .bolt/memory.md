@@ -15,8 +15,7 @@
 ## Visual design & UX direction
 
 - anime.js-inspired design language: warm cream background, huge bold black headlines, black-outlined cards with hard offset shadows, punchy orange accent (replaced earlier dark cinematic blue theme).
-- Hero: typing/rotating headline, then a proof band replacing the old six-mini-demo strip — animated orange performance gauge (counts to 99 PageSpeed score), three bordered promise cards (2-week launches, 1-day replies, 30-day fixes), and a black client trust bar ("Trusted by" + client names matching the portfolio).
-- Hero should fit on one screen with clear hierarchy: headline → CTA → proof.
+- Hero: typing/rotating headline, then a proof band — animated orange performance gauge (counts to 99 PageSpeed score) plus three bordered promise cards (2-week launches, 1-day replies, 30-day fixes). Fits on one screen with hierarchy: headline → CTA → proof.
 - Other sections: black marquee strip with spinning asterisks, white outlined service cards with hover lift + hard shadows, scroll-drawn orange process line, counting stats, filterable portfolio, black-on-cream pricing with featured plan inverted (dark card, orange shadow).
 - Preferred pattern: physics/stagger-based interactions, scroll-triggered effects; avoid tiny decorative demo widgets that read as clutter at small sizes.
 
@@ -24,7 +23,8 @@
 
 - Rebuilt visuals entirely while preserving functionality (lead form → database, navigation, footer, mobile menu).
 - All animations implemented in-house (vite-react, Tailwind, lucide-react only, per `.bolt/prompt`); no animation libraries.
-- Removed the six miniature animation demos from below the hero (`mt-10 hidden gap-4 xl:grid xl:grid-cols-6` strip): at that size they were unreadable clutter; their components were deleted as unused. Replaced with performance gauge + promises + trust bar — proof over decoration.
+- Removed the six miniature animation demos from below the hero — unreadable clutter at small size; components deleted as unused. Replaced with performance gauge + promises — proof over decoration.
+- Removed the black "Trusted by" client trust bar from the hero proof band at client request; gauge + promise cards remain.
 - Replaced snap-and-lock section navigation with a continuous scroll-driven motion engine after client feedback ("more flawless scrolling"):
   - Floating position eased every frame — no per-notch jumps or input lockouts; fractional mid-glide positions let sections flow past each other.
   - Soft magnetic settling to nearest section; touch drag with momentum-style easing on mobile.
@@ -39,3 +39,4 @@
 - Possible future additions proposed but unconfirmed: click-to-spawn bouncing-ball hero playground, scroll-triggered line-drawn SVG illustrations between sections.
 - Assumed the cream/black/orange palette is the committed direction (client hasn't objected).
 - Gauge "99 PageSpeed score" and promise numbers are marketing claims presented as fact — client hasn't confirmed actual figures.
+- Removing the trust bar removed the hero's only social proof — client may want social proof reintroduced elsewhere later.

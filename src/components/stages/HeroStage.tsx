@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Gauge, ShieldCheck, Zap, Timer, RefreshCw } from 'lucide-react';
+import { ArrowRight, Gauge, Zap, Timer, RefreshCw } from 'lucide-react';
 import { openLeadModal } from '@/components/LeadModal';
 
 const rotating = ['converts.', 'loads instantly.', 'ranks higher.', 'stands out.'];
-
-const clientLogos = ['Aurelia', 'Northwind', 'MedCare', 'Peak Travel', 'Vela', 'Pulse'];
 
 function PerformanceGauge({ run }: { run: boolean }) {
   const ref = useRef<SVGCircleElement>(null);
@@ -145,20 +143,6 @@ export default function HeroStage({ active }: { active: boolean }) {
                   <span className="mt-0.5 block text-xs leading-snug text-black/55">{p.desc}</span>
                 </span>
               </div>
-            ))}
-          </div>
-
-          <div
-            className={base + 'flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border-2 border-[#111110] bg-[#111110] px-5 py-3.5 ' + (active ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0')}
-            style={{ transitionDelay: active ? '500ms' : '0ms' }}
-          >
-            <span className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-orange-400">
-              <ShieldCheck className="h-3.5 w-3.5" /> Trusted by
-            </span>
-            {clientLogos.map((c) => (
-              <span key={c} className="font-display text-sm font-bold tracking-wide text-white/70 transition-colors hover:text-white">
-                {c}
-              </span>
             ))}
           </div>
         </div>
